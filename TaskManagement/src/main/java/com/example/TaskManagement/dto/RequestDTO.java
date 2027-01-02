@@ -4,7 +4,9 @@ package com.example.TaskManagement.dto;
 import com.example.TaskManagement.Enum.Priority;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.Setter;
 
+@Setter
 public class RequestDTO {
     @NotBlank(message = "Name is required")
     private String title;

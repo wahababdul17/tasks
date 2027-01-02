@@ -1,5 +1,6 @@
 package com.example.TaskManagement.controller;
 
+import com.example.TaskManagement.dto.AuthRequest;
 import com.example.TaskManagement.repository.UserRepository;
 import com.example.TaskManagement.service.AuthService;
 import com.example.TaskManagement.utils.JwtUtils;
@@ -24,10 +25,10 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<String> registerUser(
-            @RequestBody Map<String,String> userData) {
+            @RequestBody AuthRequest userData) {
 
-        String username = userData.get("username");
-        String password = userData.get("password");
+        String username = userData.getUsername();
+        String password = userData.getPassword();
 
         String result = authService.registerUser(username, password);
 
@@ -42,10 +43,10 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<String> loginUser(
-            @RequestBody Map<String,String> userData) {
+            @RequestBody AuthRequest userData) {
 
-        String username = userData.get("username");
-        String password = userData.get("password");
+        String username = userData.getUsername();
+        String password = userData.getUsername();
 
         String result = authService.loginUser(username, password);
 
